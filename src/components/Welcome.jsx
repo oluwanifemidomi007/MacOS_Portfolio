@@ -32,11 +32,11 @@ const setupTextHover = (container, type) => {
   };
   const handleMouseMove = (e) => {
     const { left } = container.getBoundingClientRect();
-    mouseX = e.clientX - left;
+    const mouseX = e.clientX - left;
     letters.forEach((letter) => {
-      const { left: l, width: w } = letter.getBoundingClientRect;
+      const { left: l, width: w } = letter.getBoundingClientRect();
       const distance = Math.abs(mouseX - (l - left + w / 2));
-      const intensity = Math.exp(-(distance ** 2) / 2000);
+      const intensity = Math.exp(-(distance ** 2) / 20000);
       animateLetter(letter, min + (max - min) * intensity);
     });
   };
@@ -71,12 +71,12 @@ const Welcome = () => {
       <p ref={subtitleRef}>
         {renderText(
           "Hey, I'm Oluwanifemi! Welcome to my",
-          "text-3xl font-roboto",
+          "text-3xl font-georama",
           100
         )}
       </p>
       <h1 ref={titleRef} className="mt-7">
-        {renderText("Portfolio", "text-9xl italic font-roboto")}
+        {renderText("Portfolio", "text-9xl italic font-georama")}
       </h1>
       <div className="small-screen">
         <p>This Portfolio si designed for desktop/tabelet screens only.</p>
