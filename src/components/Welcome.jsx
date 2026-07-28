@@ -14,7 +14,7 @@ const renderText = (text, className, baseWeight = 400) => {
       className={className}
       style={{
         fontVariationSettings: `'wght' ${baseWeight}`,
-        whiteSpace: char === " " ? "pre" : "normal"
+        whiteSpace: char === " " ? "pre" : "normal",
       }}
     >
       {char}
@@ -28,12 +28,13 @@ const setupTextHover = (container, type) => {
   const { min, max, default: base } = FONT_WEIGHTS[type];
 
   // Create quickTo updaters for each letter (reusable, performant)
-  const quickToUpdaters = Array.from(letters).map((letter) =>
-    gsap.quickTo(letter, "fontVariationSettings", {
-      duration: 0.25,
+  const animateLetter = (letter, weight, duration = 0.25) => {
+    gsap.to(letter, {
+      duration,
       ease: "power2.out",
-    })
-  );
+      fontVariationSettings: `'wght' ${weight}`,
+    });
+  };
 
   const handleMouseMove = (e) => {
     const { left } = container.getBoundingClientRect();
@@ -43,13 +44,13 @@ const setupTextHover = (container, type) => {
       const distance = Math.abs(mouseX - (l - left + w / 2));
       const intensity = Math.exp(-(distance ** 2) / 20000);
       const weight = min + (max - min) * intensity;
-      quickToUpdaters[index](`'wght' ${weight}`);
+      animateLetter(letter, weight);
     });
   };
 
   const handleMouseLeave = () =>
     letters.forEach((letter, index) => {
-      quickToUpdaters[index](`'wght' ${base}`);
+      animateLetter(letter, base, 0.3);
     });
 
   container.addEventListener("mousemove", handleMouseMove);
@@ -81,7 +82,7 @@ const Welcome = () => {
       <p ref={subtitleRef}>
         {renderText(
           "Hey, I'm Oluwanifemi! Welcome to my",
-          "text-3xl font-georama",
+          "text-2xl font-georama",
           100
         )}
       </p>
